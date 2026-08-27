@@ -2,67 +2,64 @@
 
 ## Project Overview
 
-This project presents the design and simulation of a standard 6-transistor (6T) CMOS SRAM cell in Cadence Virtuoso using the 90nm Generic Process Design Kit (gpdk090).
+This project presents the design and simulation of a standard 6-transistor (6T) CMOS SRAM cell in Cadence Virtuoso using the 90nm Generic Process Design Kit (`gpdk090`).
 
-The repository covers a comprehensive stability and power performance analysis across all primary operating modes: **Hold**, **Read**, and **Write**. The current phase documents the **Hold Mode** characterization, with Read and Write operation analyses to be added as testing progresses.
+The repository covers a comprehensive stability and power performance analysis across all primary operating modes: **Hold**, **Read**, and **Write**, as well as full custom **Physical Layout** and physical verification (DRC/LVS).
 
 ---
 
 ## 6T SRAM Schematic
 
-![6T SRAM Schematic](images/sram_schematc_.png)
+![6T SRAM Schematic](./images/sram_schematc_.png)
 
 ### Schematic Description
 
 The core memory cell uses two cross-coupled CMOS inverters for data retention, paired with two NMOS access transistors to control communication with the bit lines.
 
-- **Storage Latch (PM0, PM1, NM0, NM1):** Cross-coupled inverters that hold the complementary bit state across storage nodes **Q** and **Qb**.
-- **Access Transistors (NM2, NM3):** Pass-transistors connecting the internal nodes ($Q$, $Q_b$) to external bit lines when enabled.
-- **Word Line (WL):** Gates the access transistors to toggle the cell between isolated state (Hold) and active states (Read/Write).
-- **Bit Lines (BL / BL_bar):** Complementary signal lines used to read stored data or force new data into the cell.
+* **Storage Latch (PM0, PM1, NM0, NM1):** Cross-coupled inverters that hold the complementary bit state across storage nodes **Q** and **Qb**.
+* **Access Transistors (NM2, NM3):** Pass-transistors connecting the internal nodes ($Q$, $Q_b$) to external bit lines when enabled.
+* **Word Line (WL):** Gates the access transistors to toggle the cell between isolated state (Hold) and active states (Read/Write).
+* **Bit Lines (BL / BL_bar):** Complementary signal lines used to read stored data or force new data into the cell.
 
 ---
 
 ## Hold State Stability Analysis
 
-![SRAM DC Hold State Stability Butterfly Curve](images/SRAM_DC(hold%20state%20stability).jpg)
+![SRAM DC Hold State Stability Butterfly Curve](./images/SRAM_DC(hold%20state%20stability).bmp)
 
 ### Stability Description
 
-- **Sweep Method:** Evaluated using a DC voltage sweep on the internal complementary nodes ($V_Q$ vs. $V_{Qb}$ and $V_{Qb}$ vs. $V_Q$) from 0V to 1.0V.
-- **Static Noise Margin (SNM):** Extracted by measuring the largest square that fits inside the eyes of the Voltage Transfer Characteristic (VTC) butterfly curve. The symmetrical profile confirms strong noise immunity and data retention in standby mode.
+* **Sweep Method:** Evaluated using a DC voltage sweep on the internal complementary nodes ($V_Q$ vs. $V_{Qb}$ and $V_{Qb}$ vs. $V_Q$) from $0\text{ V}$ to $1.0\text{ V}$.
+* **Static Noise Margin (SNM):** Extracted by measuring the largest square that fits inside the eyes of the Voltage Transfer Characteristic (VTC) butterfly curve. The symmetrical profile confirms strong noise immunity and data retention in standby mode.
 
 ---
 
 ## Total DC Power Analysis
 
-![6T SRAM Hold State Total DC Power](images/6t_sram_holdstate_total%20dc%20pwr.jpg)
+![6T SRAM Hold State Total DC Power](./images/6t_sram_holdstate_total%20dc%20pwr.bmp)
 
 ### DC Power Curve Description
 
-- **Power Trajectory:** Shows the total DC power drawn by the cell across the full input voltage sweep.
-- **Peak Power Consumption:** Peaks at **22.3898 µW** near $V_{\text{DC}} \approx 0.35\text{ V}$, which corresponds to the region where both PMOS and NMOS devices in the cross-coupled pair are simultaneously conducting.
+* **Power Trajectory:** Shows the total DC power drawn by the cell across the full input voltage sweep.
+* **Peak Power Consumption:** Peaks at **22.3898 µW** near $V_{\text{DC}} \approx 0.35\text{ V}$, which corresponds to the region where both PMOS and NMOS devices in the cross-coupled pair are simultaneously conducting.
 
 ---
 
 ## ADE L Simulation Environment & Power Metrics
 
-![ADE L Hold Total DC Power Setup](images/hold(total_dc_pwr).png)
+![ADE L Hold Total DC Power Setup](./images/hold(total_dc_pwr).png)
 
-![ADE L Static Power Analysis Setup](images/sram_static_pwr.png)
+![ADE L Static Power Analysis Setup](./images/sram_static_pwr.png)
 
 ### Simulation Setup Description
 
-Simulations were executed in Cadence ADE L using the Spectre APS simulator at 27°C with a nominal $V_{DD}$ of 1.0V.
+Simulations were executed in Cadence ADE L using the Spectre APS simulator at $27^\circ\text{C}$ with a nominal $V_{DD}$ of $1.0\text{ V}$.
 
 | Parameter | Measured Value | Simulation Setup / Expression |
 | :--- | :--- | :--- |
-
-
-| **Peak DC Power** | 22.3898 µW | DC Sweep ($V_0 = 0\text{ V} \rightarrow 1\text{ V}$) |
-| **Peak-to-Peak DC Power ($\Delta P_{\text{DC}}$)** | 22.42 µW | `peakToPeak(getData(":pwr"))` |
-| **Static Power Variation** | 25.19 µW | `peakToPeak` across full sweep range |
-
+| **Peak DC Power** | $22.3898\ \mu\text{W}$ | DC Sweep ($V_0 = 0\text{ V} \rightarrow 1\text{ V}$) |
+| **Peak-to-Peak DC Power ($\Delta P_{\text{DC}}$)** | $22.42\ \mu\text{W}$ | `peakToPeak(getData(":pwr"))` |
+| **Static Power Variation** | $25.19\ \mu\text{W}$ | `peakToPeak` across full sweep range |
 
 ---
 
@@ -81,9 +78,9 @@ All functional read simulations use transistor aspect ratios optimized for cell 
 
 ### Read '0' Operation
 
-![Read 0 Schematic](images/read0_schematic.png)
+![Read 0 Schematic](./images/read0_schematic.png)
 
-![Read 0 Waveform](images/read(0)_operation.jpg)
+![Read 0 Waveform](./images/read(0)_operation.bmp)
 
 **Circuit Configuration & Waveform Analysis:**
 * **Bit Line Load:** $BL$ and $BL\_bar$ are loaded with $10\text{ fF}$ capacitors ($C1$, $C2$) precharged to an initial state of $1.2\text{ V}$.
@@ -94,9 +91,9 @@ All functional read simulations use transistor aspect ratios optimized for cell 
 
 ### Read '1' Operation
 
-![Read 1 Initial Condition](images/read_1_initial_condition.png)
+![Read 1 Initial Condition](./images/read_1_initial_condition.png)
 
-![Read 1 Waveform](images/read(1)_operation.jpg)
+![Read 1 Waveform](./images/read(1)_operation.bmp)
 
 **Circuit Configuration & Waveform Analysis:**
 * **Initial Condition:** Defined via node set initial conditions ($Q = 1.2\text{ V}$, $Q_b = 0\text{ V}$).
@@ -109,11 +106,11 @@ All functional read simulations use transistor aspect ratios optimized for cell 
 
 ### Read Access Time Measurement
 
-![Read Access Schematic Setup](images/read_access.png)
+![Read Access Schematic Setup](./images/read_access.png)
 
-![Read Access Calculator Measurement](images/read_access_time%20(1).png)
+![Read Access Calculator Measurement](./images/read_access_time%20(1).png)
 
-![Read Access Calculator Detailed Panel](images/Read_Access_Time.png)
+![Read Access Calculator Detailed Panel](./images/Read_Access_Time.png)
 
 **Metric Analysis:**
 * **Definition:** Time delay measured from the $50\%$ point of $WL$'s rising edge ($0.6\text{ V}$) to the moment the discharging bit line ($BL$) drops to $90\%$ of $V_{DD}$ ($1.08\text{ V}$).
@@ -124,9 +121,9 @@ All functional read simulations use transistor aspect ratios optimized for cell 
 
 ## Read Static Noise Margin (RSNM) Analysis
 
-![Read SNM Schematic Setup](images/READ_SNM_schematic.png)
+![Read SNM Schematic Setup](./images/READ_SNM_schematic.png)
 
-![Read SNM DC Differential Response](images/READ_snm_diff.jpg)
+![Read SNM DC Differential Response](./images/READ_snm_diff.bmp)
 
 **Simulation Setup & Value Conversion:**
 * **Schematic Setup:** Word Line ($WL$) is tied high to $1.2\text{ V}$ with $BL$ and $BL\_bar$ held at $1.2\text{ V}$ using $50\text{ fF}$ capacitors ($C1$, $C2$) to simulate worst-case read stress conditions.
@@ -142,11 +139,11 @@ All functional read simulations use transistor aspect ratios optimized for cell 
 
 ### Write '0' Operation
 
-![Write 0 Schematic](images/WRITE_0_SCHEMATIC.png)
+![Write 0 Schematic](./images/WRITE_0_SCHEMATIC.png)
 
-![Write 0 Initial Condition](images/WRITE_0_IC.png)
+![Write 0 Initial Condition](./images/WRITE_0_IC.png)
 
-![Write 0 Waveform](images/WRITE_0_graph.jpg)
+![Write 0 Waveform](./images/WRITE_0_graph.bmp)
 
 **Circuit Configuration & Waveform Analysis:**
 * **Bit Line Drive:** $BL$ is pulled low to $0\text{ V}$ ($V7 = 0\text{ V}$) while $BL\_bar$ is driven high to $1.2\text{ V}$ ($V6 = 1.2\text{ V}$).
@@ -157,11 +154,11 @@ All functional read simulations use transistor aspect ratios optimized for cell 
 
 ### Write '1' Operation
 
-![Write 1 Schematic](images/write_1_schematic.png)
+![Write 1 Schematic](./images/write_1_schematic.png)
 
-![Write 1 Initial Condition](images/write_1_ic.png)
+![Write 1 Initial Condition](./images/write_1_ic.png)
 
-![Write 1 Waveform](images/WRITE_1_graph.jpg)
+![Write 1 Waveform](./images/WRITE_1_graph.bmp)
 
 **Circuit Configuration & Waveform Analysis:**
 * **Bit Line Drive:** $BL$ is held high at $1.2\text{ V}$ ($V7 = 1.2\text{ V}$) and $BL\_bar$ is pulled low to $0\text{ V}$ ($V6 = 0\text{ V}$).
@@ -174,7 +171,7 @@ All functional read simulations use transistor aspect ratios optimized for cell 
 
 ### Write Access Time Measurement
 
-![Write Access Calculator Measurement](images/write_access_time.png)
+![Write Access Calculator Measurement](./images/write_access_time.png)
 
 **Metric Analysis:**
 * **Definition:** Measured as the propagation delay from $WL$ reaching $50\%$ of $V_{DD}$ ($0.6\text{ V}$) on its rising edge to node $Q$ reaching $50\%$ of $V_{DD}$ ($0.6\text{ V}$) on its rising edge.
@@ -185,11 +182,11 @@ All functional read simulations use transistor aspect ratios optimized for cell 
 
 ### Write Power Analysis (Average & Dynamic Power)
 
-![Write Average Power Transient Waveform](images/WRITE_avg_pwr.jpg)
+![Write Average Power Transient Waveform](./images/WRITE_avg_pwr.bmp)
 
-![Write Dynamic Power Calculator Measurement](images/write_dynamic.png)
+![Write Dynamic Power Calculator Measurement](./images/write_dynamic.png)
 
-![Write Instantaneous Power Table Data](images/write_instan.png)
+![Write Instantaneous Power Table Data](./images/write_instan.png)
 
 **Power Metrics Summary:**
 * **Average Dynamic Power:** Calculated using continuous time-domain integration `average(I_VDD * VDD)` over the full active transient switching window.
@@ -197,17 +194,15 @@ All functional read simulations use transistor aspect ratios optimized for cell 
 * **Extracted Value:** $-208.4\text{ E-}9\text{ W} = \mathbf{208.4\text{ nW}}$ (magnitude of average power drawn from $V_{DD}$)
 * **Peak Instantaneous Power:** Transient current surges occur during internal inverter flipping at $t \approx 1.05\text{ ns}$ (peaking at $-1.390\ \mu\text{W}$ instantaneous power), caused by short-circuit current through the cross-coupled inverter pair during node toggling.
 
-
-
 ---
 
 ## Physical Layout Implementation & Verification
 
 ### Physical Layout Overview
 
-![6T SRAM Cell Physical Layout](images/sram_layout.png)
+![6T SRAM Cell Physical Layout](./images/sram_layout.png)
 
-![6T SRAM Extended View](images/sram_layout2.png)
+![6T SRAM Extended View](./images/sram_layout2.png)
 
 **Design & Routing Highlights:**
 * **Cell Architecture:** Full custom physical layout of the 6-transistor (6T) SRAM cell designed in Cadence Virtuoso Layout Suite XL using the $90\text{ nm}$ CMOS process technology (`gpdk090`).
@@ -218,11 +213,11 @@ All functional read simulations use transistor aspect ratios optimized for cell 
 
 ### Physical Verification (DRC & LVS)
 
-![DRC Clean Result](images/sram_layout_drc.png)
+![DRC Clean Result](./images/sram_layout_drc.png)
 
-![LVS Extraction Clean](images/sram_layout_lvs2.png)
+![LVS Extraction Clean](./images/sram_layout_lvs2.png)
 
-![LVS Comparison Match](images/sram_layout_lvs.png)
+![LVS Comparison Match](./images/sram_layout_lvs.png)
 
 **Verification Results:**
 * **Design Rule Check (DRC):** **PASSED** — `No DRC errors found.` The layout adheres strictly to all $90\text{ nm}$ design rules, including width, spacing, enclosure, overlap, and density constraints.
@@ -233,11 +228,9 @@ All functional read simulations use transistor aspect ratios optimized for cell 
 
 ## Project Conclusion
 
-The 6-transistor (6T) SRAM cell has been successfully designed, simulated, and physically verified without any DRC or LVS errors. 
+The 6-transistor (6T) SRAM cell has been successfully designed, simulated, and physically verified without any DRC or LVS errors[cite: 1]. 
 
 **Summary Highlights:**
-* **Read Stability:** Optimized transistor sizing ratios (Cell Ratio $\beta \ge 1.25$) ensure a low ground-bounce on storage node $Q$ during a read operation, preventing unintentional state flipping and ensuring high Static Noise Margin (SNM).
-* **Write Ability:** Drive strength sizing ratios (Pull-Up Ratio $\gamma \le 1.0$) allow the access transistor to easily overpower the pull-up PMOS during write operations, achieving a fast write access time of $45.77\text{ ps}$.
-* **Low Power Performance:** Average dynamic power consumption remains extremely efficient at $208.4\text{ nW}$, confirming that the proposed SRAM cell design satisfies the performance, area, power, and stability criteria required for high-density embedded memory applications.
-
-* 
+* **Read Stability:** Optimized transistor sizing ratios (Cell Ratio $\beta = 3.0$)[cite: 1] ensure a low ground-bounce on storage node $Q$ during a read operation, preventing unintentional state flipping and ensuring high Static Noise Margin ($\Delta V = 762.01\text{ mV}$)[cite: 1].
+* **Write Ability:** Drive strength sizing ratios allow the access transistor to easily overpower the pull-up PMOS during write operations[cite: 1], achieving a fast write access time of $45.77\text{ ps}$[cite: 1].
+* **Low Power Performance:** Average dynamic power consumption remains extremely efficient at $208.4\text{ nW}$[cite: 1], confirming that the proposed SRAM cell design satisfies the performance, area, power, and stability criteria required for high-density embedded memory applications[cite: 1].
